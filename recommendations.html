@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Рекомендації - PetMind</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #eef5ea; }
+        .navbar { background: #2e5a3e; padding: 1rem 2rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+        .nav-links a, .logo { color: white; text-decoration: none; }
+        .nav-links { display: flex; gap: 1.5rem; }
+        .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        .card { background: white; border-radius: 32px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 6px 14px rgba(0,0,0,0.1); }
+        select, button { padding: 12px 20px; border-radius: 60px; border: 1px solid #ccc; font-size: 1rem; margin: 8px 0; }
+        button { background: #2e5a3e; color: white; font-weight: bold; cursor: pointer; border: none; }
+        .rec-category { margin: 1.5rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 3px solid #ff9f4a; color: #2e5a3e; }
+        .rec-item { background: #fef7e0; padding: 1rem; border-radius: 20px; margin: 1rem 0; border-left: 6px solid #ff9f4a; }
+        .warning { background: #ffe0e0; border-left-color: #e07c5c; }
+    </style>
+</head>
+<body>
+<div class="navbar">
+    <div class="logo">🐾 PetMind</div>
+    <div class="nav-links">
+        <a href="index.html">Головна</a>
+        <a href="profile.html">Профіль</a>
+        <a href="recommendations.html">Рекомендації</a>
+        <a href="articles.html">Статті</a>
+        <a href="food.html">Розбір кормів</a>
+    </div>
+</div>
+<div class="container">
+    <div class="card">
+        <h2>📋 Персональні рекомендації з догляду</h2>
+        <p>Оберіть улюбленця, щоб отримати поради щодо харчування, здоров'я, гігієни та активності.</p>
+        <select id="petSelector">
+            <option value="">-- Завантаження тварин --</option>
+        </select>
+        <button id="getRecommendationsBtn">Отримати рекомендації</button>
+    </div>
+    <div id="recResult" class="card">
+        <p style="color: #777;">✨ Виберіть тварину та натисніть кнопку ✨</p>
+    </div>
+</div>
+<script>
+    const STORAGE_KEY = "petcare_pets";
+
+    function loadPets() {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        return stored ? JSON.parse(stored) : [];
+    }
+
+    function populateSelect() {
+        const pets = loadPets();
+        const select = document.getElementById("petSelector");
+        if(pets.length === 0) {
+            select.innerHTML = '<option value="">-- Немає збережених тварин, додайте на сторінці Профіль --</option>';
+            return;
+        }
+        let options = '<option value="">-- Оберіть тварину --</option>';
+        pets.forEach((pet, idx) => {
+            options += `<option value="${idx}">${pet.type === 'cat' ? '🐱' : '🐶'} ${pet.name} (${pet.age} років, ${pet.breed || '?'})</option>`;
+        });
+        select.innerHTML = options;
+    }
+
+    function getRecommendations(pet) {
+        let recs = { health: [], nutrition: [], hygiene: [], activity: [], warning: [] };
+
+        if(pet.type === 'cat') {
+            recs.health.push("🐱 Регулярний ветеринарний огляд — раз на рік, після 7 років — кожні 6 місяців");
+            recs.health.push("💉 Обов'язкові щеплення: панлейкопенія, каліцивіроз, ринотрахеїт, сказ");
+            recs.health.push("🪱 Дегельмінтизація кожні 3 місяці, обробка від бліх та кліщів (особливо якщо кіт гуляє надворі)");
+
+            recs.nutrition.push("🍗 Основа раціону — білок (м'ясо/риба). Коти — облігатні хижаки");
+            recs.nutrition.push("💧 Забезпечте постійний доступ до свіжої води. Сухий корм варто доповнювати вологим");
+            recs.nutrition.push("⚠️ Небезпечні продукти для котів: цибуля, часник, шоколад, виноград, ксиліт");
+
+            recs.hygiene.push("🧼 Лоток чистити щодня, повністю мити раз на тиждень без різких запахів");
+            recs.hygiene.push("🐾 Довгошерстих котів вичісувати 2-3 рази на тиждень, короткошерстих — 1 раз");
+            recs.hygiene.push("🦷 Чистити зуби спеціальною пастою 2-3 рази на тиждень для профілактики зубного каменю");
+
+            recs.activity.push("🎣 Іграшки для імітації полювання — \"вудочки\", мишки, лазерна указка (але не в очі)");
+            recs.activity.push("🏠 Когтеточка обов'язкова — вертикальна та горизонтальна");
+
+            if(pet.age <= 1) recs.nutrition.push("🍼 Кошенятам потрібен спеціальний корм для росту з підвищеним вмістом білка та кальцію");
+            if(pet.age >= 10) recs.health.push("👴 Літнім котам — контроль функції нирок, легкозасвоюваний корм, можливе зниження фосфору");
+            if(pet.note && pet.note.toLowerCase().includes("нирк")) recs.warning.push("⚠️ При захворюваннях нирок потрібна дієта зі зниженим фосфором та обмеженим, але якісним білком [citation:1]");
+
+        } else if(pet.type === 'dog') {
+            recs.health.push("🐶 Щорічна вакцинація: чума, парвовірус, гепатит, лептоспіроз, сказ");
+            recs.health.push("🪱 Обробка від глистів кожні 3 місяці, від бліх та кліщів — щомісяця в сезон");
+            recs.health.push("🦴 Контроль суглобів — особливо для великих порід та собак віком від 7 років");
+
+            recs.nutrition.push("🍖 Собаки — всеїдні, але основа раціону — м'ясо (не менше 50% сухої речовини)");
+            recs.nutrition.push("⚠️ Небезпечні продукти: шоколад, цибуля, часник, виноград, родзинки, ксиліт, макадамія");
+            recs.nutrition.push("🥦 Можна давати овочі: морква, кабачок, гарбуз — джерело клітковини");
+
+            recs.hygiene.push("🛁 Купати раз на 1-3 місяці або за потреби, частіше — тільки спеціальним шампунем");
+            recs.hygiene.push("🦷 Чистити зуби 2-3 рази на тиждень, давати спеціальні жувальні іграшки");
+            recs.hygiene.push("👂 Перевіряти та чистити вуха раз на тиждень, особливо висячовухим породам");
+
+            recs.activity.push("🚶 Щоденні прогулянки: мінімум 30 хв для дрібних, 1-2 год для активних/великих порід");
+            recs.activity.push("🧠 Розумові навантаження: команди, пошук ласощів, інтерактивні іграшки");
+
+            if(pet.age <= 1) recs.nutrition.push("🍼 Цуценятам потрібен корм для росту з DHA для розвитку мозку та зору [citation:3]");
+            if(pet.age >= 8) recs.health.push("👴 Літнім собакам — глюкозамін і хондроїтин для суглобів, контроль ваги");
+            if(pet.note && pet.note.toLowerCase().includes("алерг")) recs.warning.push("⚠️ При алергіях можлива потреба в гідролізованому білку або новому джерелі протеїну [citation:7]");
+        }
+
+        return recs;
+    }
+
+    document.getElementById("getRecommendationsBtn").addEventListener("click", () => {
+        const select = document.getElementById("petSelector");
+        const idx = select.value;
+        if(idx === "") {
+            document.getElementById("recResult").innerHTML = `<div class="card"><p>⚠️ Оберіть тварину зі списку</p></div>`;
+            return;
+        }
+        const pets = loadPets();
+        const pet = pets[parseInt(idx)];
+        const recs = getRecommendations(pet);
+
+        let html = `<h3>📋 Рекомендації для ${pet.name} (${pet.type === 'cat' ? 'кіт' : 'собака'}, ${pet.age} років)</h3>`;
+
+        if(recs.warning.length) {
+            recs.warning.forEach(w => { html += `<div class="rec-item warning">⚠️ ${w}</div>`; });
+        }
+
+        html += `<div class="rec-category">🏥 Здоров'я та ветеринарія</div>`;
+        recs.health.forEach(r => { html += `<div class="rec-item">${r}</div>`; });
+
+        html += `<div class="rec-category">🍽️ Харчування</div>`;
+        recs.nutrition.forEach(r => { html += `<div class="rec-item">${r}</div>`; });
+
+        html += `<div class="rec-category">🧼 Гігієна та догляд</div>`;
+        recs.hygiene.forEach(r => { html += `<div class="rec-item">${r}</div>`; });
+
+        html += `<div class="rec-category">🏃 Активність та збагачення</div>`;
+        recs.activity.forEach(r => { html += `<div class="rec-item">${r}</div>`; });
+
+        html += `<hr><small>📌 Рекомендації базуються на ветеринарних рекомендаціях та доведених дослідженнях. Перед зміною дієти або лікуванням консультуйтеся з ветеринаром.</small>`;
+        document.getElementById("recResult").innerHTML = html;
+    });
+
+    populateSelect();
+</script>
+</body>
+</html>

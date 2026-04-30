@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetMind — система догляду за тваринами</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f9f3e6 0%, #fff4e8 100%);
+            color: #2d2f36;
+        }
+        .navbar {
+            background-color: #2e5a3e;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffd966;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            padding: 0.3rem 0;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-links a:hover {
+            border-bottom-color: #ffd966;
+            color: #ffd966;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            margin-bottom: 3rem;
+        }
+        .hero-text {
+            flex: 1;
+        }
+        .hero-text h1 {
+            font-size: 2rem;
+            color: #2e5a3e;
+            margin-bottom: 1rem;
+        }
+        .hero-text p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: #444;
+        }
+        .btn {
+            background-color: #ff9f4a;
+            color: white;
+            padding: 0.75rem 1.8rem;
+            border: none;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-block;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+        .btn:hover {
+            background-color: #e8892e;
+            transform: scale(1.02);
+        }
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            max-height: 300px;
+            object-fit: cover;
+        }
+        .section-title {
+            font-size: 1.8rem;
+            color: #2e5a3e;
+            text-align: center;
+            margin: 2rem 0 1.5rem;
+        }
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        .pet-card {
+            background: white;
+            border-radius: 28px;
+            width: 320px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+        .pet-card:hover {
+            transform: translateY(-6px);
+        }
+        .pet-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .pet-card .info {
+            padding: 1.5rem;
+        }
+        .pet-card h3 {
+            color: #2e5a3e;
+            margin-bottom: 0.75rem;
+            font-size: 1.4rem;
+        }
+        .pet-card p {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 0.5rem;
+        }
+        .pet-card .fact {
+            background: #f0f7ed;
+            padding: 0.5rem;
+            border-radius: 12px;
+            margin-top: 0.75rem;
+            font-size: 0.85rem;
+            color: #2e5a3e;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #2e5a3e;
+            color: #eee;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+<div class="navbar">
+    <div class="logo">🐾 PetMind</div>
+    <div class="nav-links">
+        <a href="index.html">Головна</a>
+        <a href="profile.html">Профіль тварини</a>
+        <a href="recommendations.html">Рекомендації</a>
+        <a href="articles.html">Статті & догляд</a>
+        <a href="food.html">Розбір кормів</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="hero">
+        <div class="hero-text">
+            <h1>🐈🐕 Інтелектуальна система рекомендацій для догляду за домашніми тваринами</h1>
+            <p>Ваш надійний помічник у турботі про котів та собак. Персональні поради щодо харчування, здоров'я, догляду та виховання на основі віку, породи та особливостей вашого улюбленця.</p>
+            <a href="profile.html" class="btn">➕ Додати тварину</a>
+            <a href="recommendations.html" style="margin-left: 1rem;" class="btn">✨ Отримати рекомендації</a>
+        </div>
+        <div class="hero-image">
+            <img src="https://img.tsn.ua/cached/906/tsn-1284f5ef/thumbs/1200x630/b3/40/9b1c0d1fc2525a67c35cd949016b40b3.jpg" alt="Щасливий кіт">
+        </div>
+    </div>
+
+    <h2 class="section-title">🐱 Коти vs 🐶 Собаки: особливості догляду</h2>
+    <div class="cards">
+        <div class="pet-card">
+            <img src="https://tse3.mm.bing.net/th/id/OIP.cxCrWFaShRiboyH9M0oyPgHaE7?r=0&w=1920&h=1278&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Лизання котячих улюбленців">
+            <div class="info">
+                <h3>🐱 Котики</h3>
+                <p><strong>Тривалість життя:</strong> 12-18 років (домашні можуть жити до 20+)</p>
+                <p><strong>Характер:</strong> Незалежні, граційні, територіальні. Потребують особистого простору та когтеточки.</p>
+                <p><strong>Особливості догляду:</strong> Щоденне вичісування (особливо довгошерстих), чистий лоток, свіжа вода, іграшки для полювання.</p>
+                <p><strong>Здоров'я:</strong> Схильні до сечокам'яної хвороби, хвороб нирок, ожиріння. Важливі щорічні огляди та вакцинація.</p>
+                <div class="fact">📌 Цікавий факт: коти витрачають 70% життя на сон — це близько 16 годин на день!</div>
+            </div>
+        </div>
+        <div class="pet-card">
+            <img src="https://tse1.explicit.bing.net/th/id/OIP.4mdHD-XR7CkEobaA-5aZVAHaE5?r=0&w=1232&h=816&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Собака">
+            <div class="info">
+                <h3>🐶 Собаки</h3>
+                <p><strong>Тривалість життя:</strong> 10-15 років (дрібні породи живуть довше за великих)</p>
+                <p><strong>Характер:</strong> Зграйні тварини, потребують соціалізації, дресирування та уваги господаря.</p>
+                <p><strong>Особливості догляду:</strong> Щоденні активні прогулянки (від 30 хв до 2 год залежно від породи), чищення зубів, вух.</p>
+                <p><strong>Здоров'я:</strong> Схильні до дисплазії суглобів, алергій, ожиріння. Потрібна регулярна обробка від паразитів.</p>
+                <div class="fact">📌 Цікавий факт: ніс собаки унікальний, як відбиток пальця людини — немає двох однакових!</div>
+            </div>
+        </div>
+    </div>
+    <div style="text-align: center; margin-top: 2rem;">
+        <a href="articles.html" class="btn">📖 Більше про догляд та здоров'я</a>
+        <a href="food.html" style="margin-left: 1rem;" class="btn">🍖 Розбір кормів</a>
+    </div>
+</div>
+<footer>
+    🌿 Система рекомендацій для догляду за домашніми тваринами — турбота про вашого вірного друга
+</footer>
+</body>
+</html>

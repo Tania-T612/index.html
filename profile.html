@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профіль тварини - PetMind</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #faf7f2;
+        }
+        .navbar {
+            background-color: #2e5a3e;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .logo, .nav-links a {
+            color: white;
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .form-card, .pet-list {
+            background: white;
+            border-radius: 30px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #2e5a3e;
+            margin-bottom: 1rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+            color: #333;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 24px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+        .btn-submit {
+            background: #ff9f4a;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .pet-item {
+            border-bottom: 1px solid #eee;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .pet-info {
+            flex: 3;
+        }
+        .pet-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2e5a3e;
+        }
+        .delete-btn, .select-btn {
+            padding: 8px 16px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .delete-btn {
+            background: #e07c5c;
+            color: white;
+        }
+        .select-btn {
+            background: #2e5a3e;
+            color: white;
+        }
+        .empty-msg {
+            text-align: center;
+            color: gray;
+            padding: 2rem;
+        }
+    </style>
+</head>
+<body>
+<div class="navbar">
+    <div class="logo">🐾 PetMind</div>
+    <div class="nav-links">
+        <a href="index.html">Головна</a>
+        <a href="profile.html">Профіль</a>
+        <a href="recommendations.html">Рекомендації</a>
+        <a href="articles.html">Статті</a>
+        <a href="food.html">Розбір кормів</a>
+    </div>
+</div>
+<div class="container">
+    <div class="form-card">
+        <h2>➕ Додати улюбленця</h2>
+        <form id="petForm">
+            <div class="form-group">
+                <label> Ім'я тварини</label>
+                <input type="text" id="petName" placeholder="Наприклад: Мурчик, Рекс" required>
+            </div>
+            <div class="form-group">
+                <label>🐱🐶 Тип тварини</label>
+                <select id="petType" required>
+                    <option value="cat">🐱 Кіт</option>
+                    <option value="cat">🐱 Кішка</option>
+                    <option value="dog">🐶 Собака</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>📅 Вік (років)</label>
+                <input type="number" id="petAge" placeholder="Вік у роках" required>
+            </div>
+            <div class="form-group">
+                <label> Порода</label>
+                <input type="text" id="petBreed" placeholder="Наприклад: Мейн-кун,Звичайна(ий),Сфінкс,Британець, Лабрадор, Дворняжка,Пікінес,Бігиль,Пудель,Мальтипу">
+            </div>
+            <div class="form-group">
+                <label>📝 Особливості / Хвороби / Алергії</label>
+                <textarea id="petNote" rows="3" placeholder="Вкажіть важливу інформацію: алергії, хронічні хвороби, стерилізація/кастрація..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit">💾 Зберегти профіль</button>
+        </form>
+    </div>
+
+    <div class="pet-list">
+        <h2>🐈🐕 Мої улюбленці</h2>
+        <div id="petsContainer"></div>
+    </div>
+</div>
+<script>
+    const STORAGE_KEY = "petcare_pets";
+
+    function loadPets() {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if(stored) {
+            try {
+                return JSON.parse(stored);
+            } catch(e) { return []; }
+        }
+        return [];
+    }
+
+    function savePets(pets) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(pets));
+    }
+
+    function renderPets() {
+        const pets = loadPets();
+        const container = document.getElementById("petsContainer");
+        if(pets.length === 0) {
+            container.innerHTML = '<div class="empty-msg">🐣 Ще немає тварин. Додайте першого друга!</div>';
+            return;
+        }
+        let html = '';
+        pets.forEach((pet, index) => {
+            const typeIcon = pet.type === 'cat' ? '🐱' : '🐶';
+            html += `
+                <div class="pet-item">
+                    <div class="pet-info">
+                        <div class="pet-name">${typeIcon} ${escapeHtml(pet.name)}</div>
+                        <small>${pet.type === 'cat' ? 'Кіт' : 'Собака'}, вік: ${pet.age} років, порода: ${escapeHtml(pet.breed || 'не вказана')}</small><br>
+                        <small>📝 ${escapeHtml(pet.note || 'Без особливих нотаток')}</small>
+                    </div>
+                    <div>
+                        <button class="delete-btn" data-index="${index}">🗑 Видалити</button>
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+
+        document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const idx = parseInt(btn.dataset.index);
+                const allPets = loadPets();
+                allPets.splice(idx, 1);
+                savePets(allPets);
+                renderPets();
+            });
+        });
+    }
+
+    function escapeHtml(str) {
+        if(!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    document.getElementById("petForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const name = document.getElementById("petName").value.trim();
+        const type = document.getElementById("petType").value;
+        const age = parseInt(document.getElementById("petAge").value);
+        const breed = document.getElementById("petBreed").value.trim();
+        const note = document.getElementById("petNote").value.trim();
+
+        if(!name || isNaN(age) || age < 0) {
+            alert("Будь ласка, введіть ім'я та коректний вік");
+            return;
+        }
+
+        const newPet = {
+            id: Date.now(),
+            name: name,
+            type: type,
+            age: age,
+            breed: breed,
+            note: note
+        };
+        const currentPets = loadPets();
+        currentPets.push(newPet);
+        savePets(currentPets);
+        renderPets();
+        document.getElementById("petForm").reset();
+    });
+
+    renderPets();
+</script>
+</body>
+</html>

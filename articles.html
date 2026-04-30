@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Статті про догляд - PetMind</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #fffaf3; }
+        .navbar { background: #2e5a3e; padding: 1rem 2rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+        .nav-links a, .logo { color: white; text-decoration: none; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: #ffd966; }
+        .nav-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+        .nav-links a:hover { text-decoration: underline; }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1.5rem; }
+        h2 { color: #2e5a3e; margin-bottom: 1rem; font-size: 2rem; border-left: 6px solid #ff9f4a; padding-left: 1rem; }
+        .section-subtitle { color: #666; margin-bottom: 2rem; font-size: 1.1rem; }
+        .article-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px,1fr)); gap: 2rem; margin: 2rem 0; }
+        .article-card { background: white; border-radius: 28px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.08); transition: 0.3s; }
+        .article-card:hover { transform: translateY(-6px); box-shadow: 0 12px 28px rgba(0,0,0,0.12); }
+        .article-card img { width: 100%; height: 220px; object-fit: cover; }
+        .article-text { padding: 1.5rem; }
+        .article-text h3 { color: #2e5a3e; margin-bottom: 0.5rem; font-size: 1.4rem; }
+        .article-text h4 { color: #ff9f4a; margin: 1rem 0 0.5rem; font-size: 1.1rem; }
+        .article-text p { color: #444; line-height: 1.5; margin-bottom: 0.75rem; }
+        .tip-box { background: #e0f0e3; padding: 1.5rem; border-radius: 24px; margin: 1.5rem 0; border-left: 6px solid #2e5a3e; }
+        .warning-box { background: #ffe8e0; border-left-color: #e07c5c; }
+        .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 1.2rem; margin: 1.5rem 0; }
+        .tip-card { background: white; padding: 1.2rem; border-radius: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border-top: 4px solid #ff9f4a; }
+        hr { margin: 2rem 0; }
+        footer { text-align: center; padding: 2rem; background: #2e5a3e; color: #eee; margin-top: 3rem; }
+        /* НОВІ СТИЛІ ДЛЯ БЛОКІВ */
+        .info-card { background: #fef7e0; padding: 1.5rem; border-radius: 24px; margin: 1.5rem 0; border-left: 6px solid #e07c5c; }
+        .info-card h3 { color: #2e5a3e; margin-bottom: 1rem; }
+        .info-card h4 { color: #e07c5c; margin: 1rem 0 0.5rem; }
+        .info-card ul { margin-left: 1.5rem; margin-bottom: 0.5rem; }
+        .info-card li { margin: 0.5rem 0; line-height: 1.4; }
+        .vaccine-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 1.5rem; margin: 1rem 0; }
+        .vaccine-card { background: white; border-radius: 20px; padding: 1.2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border-top: 4px solid #2e5a3e; }
+        .vaccine-card h4 { color: #2e5a3e; margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body>
+<div class="navbar">
+    <div class="logo">🐾 PetMind</div>
+    <div class="nav-links">
+        <a href="index.html">Головна</a>
+        <a href="profile.html">Профіль</a>
+        <a href="recommendations.html">Рекомендації</a>
+        <a href="articles.html">Статті</a>
+        <a href="food.html">Розбір кормів</a>
+    </div>
+</div>
+<div class="container">
+    <h2>📚 Корисні статті про догляд за тваринами</h2>
+    <div class="section-subtitle">Перевірені поради ветеринарів та досвідчених власників</div>
+
+    <!-- ========== НОВИЙ БЛОК: СТЕРИЛІЗАЦІЯ ТА КАСТРАЦІЯ ========== -->
+    <div class="info-card">
+        <h3> Стерилізація та кастрація: що потрібно знати</h3>
+        <p><strong>Кастрація</strong> — хірургічне видалення статевих залоз (яєчників у самок, сім'яників у самців).<br>
+        <strong>Стерилізація</strong> — перев'язка або видалення маткових труб у самок (запобігає вагітності, але гормони залишаються).</p>
+
+        <h4>✅ Переваги кастрації/стерилізації:</h4>
+        <ul>
+            <li>🔹 Зниження ризику онкологічних захворювань (рак молочних залоз, яєчників, яєчок, простати)</li>
+            <li>🔹 Профілактика піометри (гнійного запалення матки) у самок</li>
+            <li>🔹 Зменшення агресії, міток території у самців</li>
+            <li>🔹 Припинення нічних криків у котів під час тічки</li>
+            <li>🔹 Контроль популяції безпритульних тварин</li>
+        </ul>
+
+        <h4>📌 Рекомендований вік:</h4>
+        <ul>
+            <li>🐱 Коти: 6-9 місяців</li>
+            <li>🐶 Собаки дрібних порід: 6-10 місяців</li>
+            <li>🐕 Собаки великих порід: 12-18 місяців (для завершення формування кісток)</li>
+        </ul>
+
+        <h4>⚠️ Післяопераційний догляд:</h4>
+        <ul>
+            <li>🛑 Потрібен спокій та обмеження рухливості 5-7 днів</li>
+            <li>🩺 Обробка швів (за призначенням лікаря)</li>
+            <li>🍽️ Легкозасвоюваний корм у перші дні</li>
+            <li>⚖️ Контроль ваги — метаболізм сповільнюється на 20-30%</li>
+        </ul>
+        <p style="margin-top: 0.75rem;"><strong>💡 Важливо:</strong> Операцію проводить тільки ветеринарний лікар під наркозом. Сучасні методи безпечні для тварин.</p>
+    </div>
+
+    <!-- ========== НОВИЙ БЛОК: ВАКЦИНАЦІЯ ДЛЯ КОТІВ ========== -->
+    <div class="info-card" style="border-left-color: #2e5a3e;">
+        <h3>💉 Вакцинація котів: графік щеплень</h3>
+        <div class="vaccine-grid">
+            <div class="vaccine-card">
+                <h4>🐱 6-8 тижнів</h4>
+                <p>Перше щеплення: панлейкопенія, каліцивіроз, ринотрахеїт (комплексна вакцина)</p>
+            </div>
+            <div class="vaccine-card">
+                <h4>🐱 10-12 тижнів</h4>
+                <p>Ревакцинація + щеплення від сказу</p>
+            </div>
+            <div class="vaccine-card">
+                <h4>🐱 14-16 тижнів</h4>
+                <p>Повторна ревакцинація</p>
+            </div>
+            <div class="vaccine-card">
+                <h4>🐱 Щорічно</h4>
+                <p>Ревакцинація раз на рік (комплекс + сказ)</p>
+            </div>
+        </div>
+        <p><strong>⚠️ Важливо:</strong> Перед вакцинацією обов'язкова дегельмінтизація за 10-14 днів. Котів, які гуляють на вулиці, рекомендується щепити також від лейкозу (FeLV) та хламідіозу.</p>
+    </div>
+
+    <!-- ========== НОВИЙ БЛОК: ВАКЦИНАЦІЯ ДЛЯ СОБАК ========== -->
+    <div class="info-card" style="border-left-color: #2e5a3e;">
+        <h3>💉 Вакцинація собак: графік щеплень</h3>
+        <div class="vaccine-grid">
+            <div class="vaccine-card">
+                <h4>🐶 6-8 тижнів</h4>
+                <p>Перше щеплення: чума м'ясоїдних, парвовірусний ентерит, інфекційний гепатит, парагрип</p>
+            </div>
+            <div class="vaccine-card">
+                <h4>🐶 10-12 тижнів</h4>
+                <p>Ревакцинація + щеплення від лептоспірозу та сказу</p>
+            </div>
+            <div class="vaccine-card">
+                <h4>🐶 14-16 тижнів</h4>
+                <p>Повторна ревакцинація</p>
+            </div>
+            <div class="vaccine-card">
+                <h4>🐶 Щорічно</h4>
+                <p>Ревакцинація раз на рік (комплекс + сказ + лептоспіроз)</p>
+            </div>
+        </div>
+        <p><strong>⚠️ Важливо:</strong> Перед вакцинацією обов'язкова дегельмінтизація за 10-14 днів. Собакам, які часто бувають у місцях скупчення тварин, рекомендується щепити також від бореліозу та коронавірусу.</p>
+        <p><strong>📌 Порада:</strong> Після вакцинації дотримуйтесь карантину 10-14 днів — не переохолоджуйте тварину, уникайте контактів з іншими тваринами.</p>
+    </div>
+
+    <!-- Головні статті (ВАШІ, НЕ ЗМІНЕНІ) -->
+    <div class="article-grid">
+        <div class="article-card">
+            <img src="https://th.bing.com/th/id/R.371ecd7402f419672b63a515570097fc?rik=SUQw5F9RFifHSQ&pid=ImgRaw&r=0" alt="Здоров'я котів">
+            <div class="article-text">
+                <h3>🏥 5 ознак, що кіт хворий</h3>
+                <p><strong>1. Зміна апетиту</strong> — відмова від їжі або, навпаки, надмірне поїдання.</p>
+                <p><strong>2. Проблеми з туалетом</strong> — часте сечовипускання, крики, кров у сечі (ознака циститу або сечокам'янки).</p>
+                <p><strong>3. Ховається та уникає контакту</strong> — коти часто приховують біль, стають замкнутими.</p>
+                <p><strong>4. Блювота або діарея</strong> — більше 1-2 разів потребує огляду ветеринара.</p>
+                <p><strong>5. Млявість та тьмяна шерсть</strong> — можливі проблеми з нирками або щитовидною залозою.</p>
+                <h4>🩺 Що робити?</h4>
+                <p>При будь-яких змінах поведінки, які тривають більше 24 годин — зверніться до ветеринара. Регулярні профілактичні огляди раз на рік допоможуть виявити проблеми на ранній стадії.</p>
+            </div>
+        </div>
+
+        <div class="article-card">
+            <img src="https://i.f1g.fr/media/cms/1200x630_crop/2021/09/15/c8ebd0b6ba137a704f45fa21e12f2975f076052c9897286c951fdca78d62f9d4.jpg" alt="Здоров'я собак">
+            <div class="article-text">
+                <h3>🐕 Як зрозуміти, що собака хворий?</h3>
+                <p><strong>• В'ялість та апатія</strong> — собака не хоче гуляти, гратися.</p>
+                <p><strong>• Носова кровотеча або виділення</strong> — можливі інфекції або травми.</p>
+                <p><strong>• Кульгавість або скутість рухів</strong> — проблеми з суглобами (дисплазія, артрит).</p>
+                <p><strong>• Надмірна спрага</strong> — може свідчити про діабет або хвороби нирок.</p>
+                <p><strong>• Зміна кольору ясен</strong> — бліді або синюшні ясна вимагають негайної допомоги.</p>
+                <h4>🦴 Профілактика</h4>
+                <p>Вакцинація, обробка від паразитів, якісне харчування та фізична активність — основа здоров'я собаки.</p>
+            </div>
+        </div>
+
+        <div class="article-card">
+            <img src="https://tse4.mm.bing.net/th/id/OIP.fwJWK3GC9Bs5nsTVTf0F3wHaE7?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Дресирування собак">
+            <div class="article-text">
+                <h3>🎾 Як навчити собаку базовим командам</h3>
+                <p><strong>🐾 "Сиди"</strong> — піднесіть ласощі над головою собаки, він автоматично сяде. Скажіть "сиди" і дайте ласощі.</p>
+                <p><strong>🐾 "Лежати"</strong> — з положення "сиди" опустіть ласощі до підлоги між передніми лапами.</p>
+                <p><strong>🐾 "До мене"</strong> — найважливіша команда. Починайте вдома, потім на вулиці з довгим повідком. Завжди заохочуйте!</p>
+                <p><strong>🐾 "Місце"</strong> — відведіть собаку на килимок, скажіть "місце", дайте ласощі. Повторюйте.</p>
+                <h4>💡 Важливо</h4>
+                <p>Тренування мають бути короткими (5-10 хв для цуценят, 15-20 для дорослих). Використовуйте позитивне підкріплення — ласощі та похвалу. Ніколи не карайте фізично!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Додаткові статті (ВАШІ, НЕ ЗМІНЕНІ) -->
+    <div class="article-grid">
+        <div class="article-card">
+            <img src="https://cdn-prd.content.metamorphosis.com/wp-content/uploads/sites/2/2024/01/shutterstock_2397811749-800x534.jpg" alt="Котячий туалет">
+            <div class="article-text">
+                <h3>🧼 Лоток без запаху: секрети чистоти</h3>
+                <p>🗑️ <strong>Чистіть лоток щодня</strong> — прибирайте тверді відходи, перемішуйте наповнювач.</p>
+                <p>🧴 <strong>Повне миття раз на тиждень</strong> — висипте весь наповнювач, вимийте лоток теплою водою з м'яким милом. Не використовуйте хлорку та сильні запахи — вони відлякують котів.</p>
+                <p>📍 <strong>Місце для лотка</strong> — тихе, доступне місце, подалі від мисок та місць відпочинку.</p>
+                <p>🪣 <strong>Наповнювач</strong> — для одного кота достатньо 5-8 см шару. Силікагелеві наповнювачі краще тримають запах, але деяким котам не подобається текстура.</p>
+                <h4>⚠️ Порада</h4>
+                <p>Якщо кіт почав ходити повз лоток — перевірте здоров'я (цистит, сечокам'янка) та чистоту лотка. Іноді причина в стресі або зміні наповнювача.</p>
+            </div>
+        </div>
+
+        <div class="article-card">
+            <img src="https://tse1.explicit.bing.net/th/id/OIP.twpr4L_OlaXsrtV7Zv8W8QHaEn?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Грумінг собак">
+            <div class="article-text">
+                <h3>✂️ Грумінг собак: догляд за шерстю</h3>
+                <p><strong>🐕 Довгошерсті породи</strong> (коллі, шпіци, йорки) — вичісування щодня або через день, професійний грумінг раз на 1-2 місяці.</p>
+                <p><strong>🐕 Короткошерсті</strong> (боксери, добермани) — вичісування раз на тиждень гумовою рукавичкою або фурмінатором.</p>
+                <p><strong>🐕 Жорсткошерсті</strong> (тер'єри, шнауцери) — триммінг (вищипування) кожні 3-4 місяці.</p>
+                <p><strong>🛁 Купання</strong> — не частіше ніж раз на 1-3 місяці, якщо не дуже брудний. Використовуйте тільки спеціальний шампунь для собак.</p>
+                <h4>🧴 Додатковий догляд</h4>
+                <p>Чищення вух 1 раз на тиждень, стрижка кігтів раз на 3-4 тижні (якщо не сточуються природно).</p>
+            </div>
+        </div>
+
+        <div class="article-card">
+            <img src="https://i2-prod.mirror.co.uk/incoming/article34336561.ece/ALTERNATES/s1200d/0_GettyImages-665294264.jpg" alt="Котячі іграшки">
+            <div class="article-text">
+                <h3>🎮 Як розважити кота вдома</h3>
+                <p>🐭 <strong>Іграшки для полювання</strong> — вудочки з пір'ям, мишки на мотузці, кульки з дзвіночком.</p>
+                <p>📦 <strong>Картонні коробки та пакети</strong> — коти обожнюють ховатися та стрибати з них.</p>
+                <p>🏗️ <strong>Котячі комплекси</strong> — багаторівневі будиночки з кігтеточками забезпечать активність.</p>
+                <p>🧠 <strong>Інтерактивні іграшки</strong> — головоломки з ласощами стимулюють розум.</p>
+                <p>🎥 <strong>Відео для котів</strong> — на YouTube є відео з пташками, мишками — це безпечна розвага.</p>
+                <h4>💡 Порада</h4>
+                <p>Змінюйте іграшки кожні 2-3 дні, щоб кіт не втрачав інтерес. Ховайте деякі іграшки та діставайте через тиждень — вони знову стануть "новими".</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Корисні поради швидкі (ВАШІ, НЕ ЗМІНЕНІ) -->
+    <hr>
+    <h2>⭐ Швидкі корисні поради</h2>
+    <div class="tips-grid">
+        <div class="tip-card">🐱 <strong>Для котів:</strong> Свіжа вода має бути завжди. Коти п'ють мало, тому додавайте вологий корм або використовуйте фонтанчик.</div>
+        <div class="tip-card">🐶 <strong>Для собак:</strong> Не годуйте собаку перед активними прогулянками — ризик завороту кишок (особливо для великих порід).</div>
+        <div class="tip-card">🦷 <strong>Зуби:</strong> Чистіть зуби тваринам спеціальною пастою (людська отруйна!). Собакам давайте жувальні кісточки.</div>
+        <div class="tip-card">🌿 <strong>Отруйні рослини:</strong> Лілії, дифенбахія, філодендрон, азалія — небезпечні для котів і собак.</div>
+        <div class="tip-card">🪱 <strong>Паразити:</strong> Дегельмінтизація кожні 3 місяці навіть для домашніх тварин — яйця глистів можна принести на взутті.</div>
+        <div class="tip-card">🏥 <strong>Аптечка:</strong> Тримайте вдома: перекис водню, бинт, активоване вугілля, сорбент, номер цілодобової ветклініки.</div>
+    </div>
+
+    <div class="tip-box">
+        <h3>🐾 Запам'ятайте головне</h3>
+        <p>✔️ Регулярні профілактичні огляди у ветеринара (раз на рік для молодих тварин, раз на 6 місяців для тварин старше 7 років).<br>
+        ✔️ Якісне харчування відповідно до віку та потреб тварини.<br>
+        ✔️ Фізична активність та розумові навантаження кожен день.<br>
+        ✔️ Любов, увага та терпіння — найкращі ліки.</p>
+    </div>
+
+    <div class="warning-box tip-box">
+        <h3>🚨 Терміново до ветеринара!</h3>
+        <p>• Блювота або діарея більше 12 годин<br>
+        • Відмова від їжі та води більше 24 годин<br>
+        • Судоми, втрата свідомості<br>
+        • Кров у сечі або калі<br>
+        • Утруднене дихання або синюшні ясна<br>
+        • Підозра на отруєння</p>
+    </div>
+</div>
+<footer>
+    🌿 PetMind — інформаційна підтримка власників домашніх тварин. Завжди консультуйтеся з ветеринаром при серйозних симптомах.
+</footer>
+</body>
+</html>

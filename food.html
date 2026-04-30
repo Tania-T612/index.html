@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Розбір кормів - PetMind</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f9f5ef; }
+        .navbar { background: #2e5a3e; padding: 1rem 2rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+        .nav-links a, .logo { color: white; text-decoration: none; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: #ffd966; }
+        .nav-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+        .nav-links a:hover { text-decoration: underline; }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1.5rem; }
+        h2 { color: #2e5a3e; margin: 1.5rem 0 1rem; font-size: 1.8rem; border-left: 6px solid #ff9f4a; padding-left: 1rem; }
+        h3 { color: #2e5a3e; margin: 1rem 0 0.5rem; }
+        .section-subtitle { color: #666; margin-bottom: 1.5rem; }
+        .food-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px,1fr)); gap: 2rem; margin: 2rem 0; }
+        .food-card { background: white; border-radius: 28px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.08); transition: 0.3s; }
+        .food-card:hover { transform: translateY(-5px); }
+        .food-card img { width: 100%; height: 200px; object-fit: cover; }
+        .food-text { padding: 1.5rem; }
+        .food-text h3 { font-size: 1.4rem; margin-bottom: 0.75rem; }
+        .badge { display: inline-block; padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.75rem; font-weight: bold; margin: 0.2rem 0.25rem; }
+        .premium { background: #ffd966; color: #2e5a3e; }
+        .superpremium { background: #2e5a3e; color: white; }
+        .holistic { background: #e07c5c; color: white; }
+        .warning { background: #ffe0e0; color: #c0392b; }
+        .comparison-table { width: 100%; border-collapse: collapse; background: white; border-radius: 20px; overflow: hidden; margin: 1.5rem 0; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .comparison-table th, .comparison-table td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #eee; }
+        .comparison-table th { background: #2e5a3e; color: white; }
+        .tip-box { background: #e0f0e3; padding: 1.5rem; border-radius: 24px; margin: 1.5rem 0; }
+        .danger-box { background: #ffe8e0; padding: 1.5rem; border-radius: 24px; margin: 1.5rem 0; border-left: 6px solid #e07c5c; }
+        footer { text-align: center; padding: 2rem; background: #2e5a3e; color: #eee; margin-top: 3rem; }
+    </style>
+</head>
+<body>
+<div class="navbar">
+    <div class="logo">🐾 PetMind</div>
+    <div class="nav-links">
+        <a href="index.html">Головна</a>
+        <a href="profile.html">Профіль</a>
+        <a href="recommendations.html">Рекомендації</a>
+        <a href="articles.html">Статті</a>
+        <a href="food.html">Розбір кормів</a>
+    </div>
+</div>
+<div class="container">
+    <h2>🍖 Розбір кормів для собак та котів</h2>
+    <div class="section-subtitle">Як обрати якісний корм, на що звернути увагу та чим годувати кошенят і цуценят</div>
+
+    <!-- Класи кормів -->
+    <h2>📊 Класи кормів: порівняння</h2>
+    <table class="comparison-table">
+        <thead>
+            <tr><th>Клас</th><th>Склад</th><th>М'яса</th><th>Ціна</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Економ</td><td>Зерно, субпродукти, ароматизатори</td><td>4-15%</td><td>Низька</td></tr>
+            <tr><td>Преміум</td><td>Трохи м'яса, кукурудза, пшениця</td><td>15-25%</td><td>Середня</td></tr>
+            <tr><td>Супер-преміум</td><td>Якісне м'ясо (курка, ягня), рис, без кукурудзи</td><td>30-50%</td><td>Висока</td></tr>
+            <tr><td>Холістик</td><td>Людський клас, цільні інгредієнти, овочі, фрукти</td><td>50-80%</td><td>Дуже висока</td></tr>
+        </tbody>
+    </table>
+
+    <!-- Корми для котів -->
+    <h2>🐱 Корми для котів</h2>
+    <div class="food-grid">
+        <div class="food-card">
+            <img src="https://tse4.mm.bing.net/th/id/OIP.plLab-A9VJEJoDh5QxpvSgHaFj?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Кіт їсть">
+            <div class="food-text">
+                <h3>🏆 Супер-преміум корми</h3>
+                <span class="badge superpremium">Super Premium</span>
+                <p><strong>Найкращі бренди:</strong> Orijen, Acana, Farmina N&D, Carnilove, Wildcat</p>
+                <p><strong>Склад:</strong> 70-85% м'яса, без зерна, без ГМО, природні консерванти.</p>
+                <p><strong>Плюси:</strong> Відмінне засвоєння, здорова шерсть, менше стільця (менше наповнювачів).</p>
+                <p><strong>Мінуси:</strong> Висока ціна, деяким котам потрібен час на перехід.</p>
+            </div>
+        </div>
+        <div class="food-card">
+            <img src="https://petko.com.ua/img/product/62/629290ec923ddea451707899f818063c/animonda-anmonda-carny-adult-beef-i-chicken-i-duck-hearts-konserva-z-yalovichinoyu-kurkoyu-ta-kachinim-sertsem-dlya-kotv-ta-kshok-original-95-2.jpg" alt="Вологий корм">
+            <div class="food-text">
+                <h3>💧 Вологий корм (консерви)</h3>
+                <p><strong>Рекомендовані:</strong> Animonda Carny, Leonardo, MAC's, Tiki Cat</p>
+                <p><strong>Чому важливий:</strong> Коти п'ють мало, вологий корм допомагає профілактиці сечокам'янки.</p>
+                <p><strong>Склад:</strong> Шматочки м'яса в соусі або желе, без зерна.</p>
+                <p><strong>Порада:</strong> Поєднуйте сухий корм + вологий (70/30 або 50/50).</p>
+            </div>
+        </div>
+        <div class="food-card">
+            <img src="https://www.fveap.org/wp-content/uploads/2023/08/Choosing-between-Acana-and-Orijen-for-cat.jpg" alt="Кошеня">
+            <div class="food-text">
+                <h3>🍼 Корми для кошенят</h3>
+                <span class="badge premium">Kitten</span>
+                <p><strong>Особливості:</strong> Підвищений вміст білка (38%+), DHA для розвитку мозку, кальцій для кісток.</p>
+                <p><strong>Бренди:</strong> Royal Canin Kitten, Orijen Kitten, Farmina N&D Kitten, Acana Kitten.</p>
+                <p><strong>Режим годування:</strong> 2-4 міс - 4-5 разів на день, 4-6 міс - 3 рази, після 6 міс - 2 рази.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Корми для собак -->
+    <h2>🐶 Корми для собак</h2>
+    <div class="food-grid">
+        <div class="food-card">
+            <img src="https://petslike.ua/media/ckeditor/Category/Suhoj%20korm%20dlya%20sobak%20Brit.jpg" alt="Собака їсть">
+            <div class="food-text">
+                <h3>🏆 Супер-преміум для собак</h3>
+                <span class="badge superpremium">Super Premium</span>
+                <p><strong>Топ бренди:</strong> Orijen, Acana, Farmina N&D, Grandorf, Wolfsblut, Carnilove</p>
+                <p><strong>Склад:</strong> 60-80% м'яса, овочі, фрукти, ягоди, без пшениці та кукурудзи.</p>
+                <p><strong>Для чутливого травлення:</strong> Brit Care, Monge, Natur Croq (монобілки).</p>
+            </div>
+        </div>
+        <div class="food-card">
+            <img src="https://http2.mlstatic.com/D_NQ_NP_980133-MLA80519808649_112024-O.webp" alt="Сухий корм">
+            <div class="food-text">
+                <h3>🍗 Корми за типом м'яса</h3>
+                <p><strong>Курка / індичка:</strong> Легкозасвоювана, підходить більшості собак.</p>
+                <p><strong>Ягня / качка:</strong> Гіпоалергенно, добре для чутливих собак.</p>
+                <p><strong>Лосось / риба:</strong> Жирні кислоти Омега-3, гарно для шерсті та шкіри.</p>
+                <p><strong>Дичина (оленина, кенгуру):</strong> Для собак з важкими алергіями.</p>
+            </div>
+        </div>
+        <div class="food-card">
+            <img src="https://static.vecteezy.com/system/resources/previews/051/498/837/non_2x/dog-pouch-pet-food-mockup-collection-psd.png" alt="Цуценя">
+            <div class="food-text">
+                <h3>🍼 Корми для цуценят</h3>
+                <span class="badge premium">Puppy</span>
+                <p><strong>Важливо:</strong> Підвищений білок (28%+), кальцій/фосфор для кісток, DHA для мозку.</p>
+                <p><strong>Бренди:</strong> Royal Canin Puppy, Orijen Puppy, Farmina N&D Puppy, ProPlan Puppy.</p>
+                <p><strong>Розмір породи</strong> — для великих і гігантських порід потрібні спеціальні корми для контролю росту.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- На що звернути увагу -->
+    <h2>🔍 На що звернути увагу при виборі корму</h2>
+    <div class="tip-box">
+        <h3>✅ Хороший корм</h3>
+        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+            <li>М'ясо на першому місці (вказано конкретний вид: "курка", а не "м'ясо та субпродукти")</li>
+            <li>Відсутність пшениці, кукурудзи, сої (вони важко засвоюються та часто викликають алергію)</li>
+            <li>Відсутність штучних барвників, ароматизаторів, консервантів (BHA, BHT, пропіленгліколь)</li>
+            <li>Жири вказані конкретно (курячий жир, лососевий жир)</li>
+            <li>Додані пробіотики та пребіотики для травлення</li>
+        </ul>
+    </div>
+
+    <div class="danger-box">
+        <h3>❌ Чого уникати в складі</h3>
+        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+            <li>🔴 "М'ясні субпродукти" без розшифровки (можуть бути дзьоби, копита, пір'я)</li>
+            <li>🔴 Кукурудзяний глютен, пшеничний глютен — дешеві наповнювачі</li>
+            <li>🔴 Цукор, карамель, сиропи (руйнують зуби, викликають звикання)</li>
+            <li>🔴 Пропіленгліколь (токсичний для котів)</li>
+            <li>🔴 Етоксихін (консервант, заборонений у багатьох країнах)</li>
+        </ul>
+    </div>
+
+    <!-- Частота годування -->
+    <h2>⏰ Частота годування за віком</h2>
+    <table class="comparison-table">
+        <thead><tr><th>Вік</th><th>Коти</th><th>Собаки (дрібні породи)</th><th>Собаки (великі породи)</th></tr></thead>
+        <tbody>
+            <tr><td>Кошеня/цуценя (2-4 міс)</td><td>4-5 разів</td><td>4-5 разів</td><td>3-4 рази</td></tr>
+            <tr><td>4-6 міс</td><td>3-4 рази</td><td>3-4 рази</td
